@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luna Esports Minecraft Community Website - Play, Connect, and Compete on the ultimate Minecraft Server. Join now!">
+    <title>Luna Esports | Minecraft Community & Server</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232ecc71'/%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%2300d2ff'/%3E%3C/svg%3E">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="switchTab('home')">
+                <div class="logo-icon"></div>
+                <div class="logo-text minecraft-text">Luna <span class="text-glow-blue">Esports</span></div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item active" onclick="switchTab('home')" id="nav-home">Home</li>
+                    <li class="nav-item" onclick="switchTab('store')" id="nav-store">Store</li>
+                    <li class="nav-item" onclick="switchTab('minigame')" id="nav-minigame">Minigame</li>
+                    <li class="nav-item" onclick="switchTab('fanart')" id="nav-fanart">Fan Art</li>
+                    <li class="nav-item" onclick="switchTab('downloads')" id="nav-downloads">Downloads</li>
+                    <li class="nav-item" onclick="switchTab('socials')" id="nav-socials">Socials</li>
+                    <li class="nav-item" onclick="openProfileTab()" id="nav-profile">
+                        <i class="fa-solid fa-user" style="margin-right: 6px; font-size: 0.85em;"></i>Profile
+                    </li>
+                </ul>
+            </nav>
+            <div class="user-widget">
+                <!-- Anonymous State -->
+                <button class="btn-auth" id="btnAuthShow" onclick="openModal('modalLogin')">
+                    <i class="fa-solid fa-user-plus"></i> Login / Register
+                </button>
+                <!-- Logged In State (Hidden by default) -->
+                <div class="user-profile-summary" id="userProfileCard" onclick="openProfileMenu()" style="display: none;">
+                    <img class="user-avatar" id="userAvatarImg" src="" alt="Avatar">
+                    <div class="user-info-text">
+                        <span class="profile-username" id="profileUsernameText">Player</span>
+                        <span class="profile-rank" id="profileRankText">Player</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Home Tab -->
+        <section id="tab-home" class="tab-content active">
+            <div class="hero">
+                <div class="hero-info">
+                    <span class="hero-subtitle">Voted #1 Minecraft Network 2026</span>
+                    <h1 class="hero-title minecraft-text">Welcome to <br><span class="text-glow-blue">Luna Esports</span></h1>
+                    <p class="hero-desc">Experience custom skyblock, hyper-competitive bedwars, and vanilla survival like never before. Play with thousands of players, climb the leaderboards, and write your own legend.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="copyIP()">
+                            <i class="fa-solid fa-gamepad"></i> Play Now
+                        </button>
+                        <a href="https://discord.gg/lunaesports" target="_blank" class="btn-secondary">
+                            <i class="fa-brands fa-discord"></i> Join Discord
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-3d-container">
+                    <canvas id="canvas3d"></canvas>
+                </div>
+            </div>
+
+            <!-- Server Status Widget -->
+            <div class="server-widget">
+                <div class="server-info-col">
+                    <div class="status-indicator"></div>
+                    <div>
+                        <h3 class="minecraft-text" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Server Online</h3>
+                        <span class="player-count" style="color: var(--text-secondary); font-size: 0.9rem;">
+                            <span id="playerCountCount" class="text-glow-green">1,248</span> / 2,000 Players Online
+                        </span>
+                    </div>
+                </div>
+                <div class="server-info-col">
+                    <div class="ip-box">
+                        <span id="serverIpText">PLAY.LUNAESPORTS.COM</span>
+                        <button class="btn-copy" onclick="copyIP()">Copy</button>
+                    </div>
+                </div>
+                <div class="server-info-col">
+                    <div style="text-align: right;">
+                        <h3 class="minecraft-text" style="font-size: 0.8rem; margin-bottom: 0.2rem;">Server Port</h3>
+                        <span style="font-family: monospace; color: var(--primary-color);">25565 (Java) / 19132 (Bedrock)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="section-header">
+                <h2>Why Play Here?</h2>
+                <p>Designed for performance, balanced gameplay, and constant fun.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon text-glow-blue"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Lag-Free Experience</h3>
+                    <p>Powered by enterprise-grade hardware and dynamic optimization threads to deliver a clean 20 TPS gameplay.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon text-glow-green"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>FairPlay Anti-Cheat</h3>
+                    <p>Advanced real-time machine learning anti-cheat monitors movement packets to prevent hacking, ensuring fair play.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon text-glow-blue"><i class="fa-solid fa-trophy"></i></div>
+                    <h3>Monthly Tournaments</h3>
+                    <p>Participate in custom PvP, Speedrunning, and Building tourneys with real-world cash prizes and cosmetics.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Tab -->
+        <section id="tab-store" class="tab-content">
+            <div class="section-header">
+                <h2>Server Store & Ranks</h2>
+                <p>Support the server development and stand out with premium cosmetic ranks, prefixes, and perks!</p>
+            </div>
+            <div class="shop-grid">
+                <!-- VIP Rank -->
+                <div class="rank-card vip">
+                    <h3 class="rank-name text-glow-green">VIP</h3>
+                    <div class="rank-price">$4.99 <span>one-time</span></div>
+                    <ul class="rank-features">
+                        <li><b class="text-glow-green">[VIP]</b> chat prefix</li>
+                        <li>Priority queue access (bypass queues)</li>
+                        <li>Access to 3 active cosmetic particles</li>
+                        <li>Join full servers</li>
+                        <li>Flight in lobbies (/fly)</li>
+                    </ul>
+                    <button class="btn-buy" onclick="initiateCheckout('VIP', 4.99)" id="btn-buy-vip">Buy Now</button>
+                </div>
+                <!-- VIP+ Rank -->
+                <div class="rank-card vip-plus">
+                    <h3 class="rank-name text-glow-blue">VIP+</h3>
+                    <div class="rank-price">$9.99 <span>one-time</span></div>
+                    <ul class="rank-features">
+                        <li><b class="text-glow-blue">[VIP+]</b> chat prefix</li>
+                        <li>All VIP perks included</li>
+                        <li>Access to 10+ cosmetic particles</li>
+                        <li>Ability to host custom lobby emotes</li>
+                        <li>1.5x Gold multiplier in lobbies</li>
+                    </ul>
+                    <button class="btn-buy" onclick="initiateCheckout('VIP+', 9.99)" id="btn-buy-vip-plus">Buy Now</button>
+                </div>
+                <!-- Legend Rank -->
+                <div class="rank-card legend">
+                    <h3 class="rank-name" style="color: var(--warning-color); text-shadow: 0 0 10px var(--warning-glow);">LEGEND</h3>
+                    <div class="rank-price">$24.99 <span>one-time</span></div>
+                    <ul class="rank-features">
+                        <li><b style="color: var(--warning-color); text-shadow: 0 0 5px var(--warning-glow);">[LEGEND]</b> prefix</li>
+                        <li>All VIP+ perks included</li>
+                        <li>Access to all cosmetic particles & pets</li>
+                        <li>Dynamic entry sound effects</li>
+                        <li>Custom private sandbox server (/host)</li>
+                        <li>2.0x Gold multiplier in lobbies</li>
+                    </ul>
+                    <button class="btn-buy" onclick="initiateCheckout('LEGEND', 24.99)" id="btn-buy-legend">Buy Now</button>
+                </div>
+                <!-- Titan Rank -->
+                <div class="rank-card titan">
+                    <h3 class="rank-name" style="color: var(--danger-color); text-shadow: 0 0 10px var(--danger-glow);">TITAN</h3>
+                    <div class="rank-price">$49.99 <span>one-time</span></div>
+                    <ul class="rank-features">
+                        <li><b style="color: var(--danger-color); text-shadow: 0 0 5px var(--danger-glow);">[TITAN]</b> prefix</li>
+                        <li>All Legend perks included</li>
+                        <li>Ability to fly in survival zones</li>
+                        <li>Nicknaming rights (/nick)</li>
+                        <li>Direct private channels with developers</li>
+                        <li>3.0x Gold multiplier in lobbies</li>
+                    </ul>
+                    <button class="btn-buy" onclick="initiateCheckout('TITAN', 49.99)" id="btn-buy-titan">Buy Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minigame Tab -->
+        <section id="tab-minigame" class="tab-content">
+            <div class="section-header">
+                <h2>Luna Miner Mini-Game</h2>
+                <p>Take a break from mining on the server! Click the blocks to mine resources, sell them for coins, and upgrade your pickaxe to Netherite level!</p>
+            </div>
+            <div class="game-container">
+                <!-- Canvas Area -->
+                <div class="game-canvas-wrapper">
+                    <canvas id="gameCanvas" width="800" height="450"></canvas>
+                </div>
+                <!-- Game Sidebar -->
+                <div class="game-sidebar">
+                    <div class="game-panel">
+                        <div class="game-panel-title minecraft-text">Inventory & Stats</div>
+                        <div class="stat-row">
+                            <span>Coins:</span>
+                            <span id="gameCoinsText" class="text-glow-green" style="font-weight: bold; font-family: monospace;">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Pickaxe:</span>
+                            <span id="gamePickaxeText" style="color: var(--primary-color); font-weight: bold;">Wooden Pickaxe</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Block:</span>
+                            <span id="gameCurrentBlockText" style="font-weight: 600;">Grass Block</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Durability Left:</span>
+                            <span id="gameBlockHealthText" style="font-family: monospace;">100%</span>
+                        </div>
+                        <button class="btn-sell" onclick="gameSellAll()">Sell All Ores</button>
+                    </div>
+
+                    <div class="game-panel">
+                        <div class="game-panel-title minecraft-text">Pickaxe Shop</div>
+                        
+                        <div class="shop-item">
+                            <div>
+                                <div style="font-weight: 600;">Stone Pickaxe</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">Power: 2x (Cost: 100)</div>
+                            </div>
+                            <button class="btn-upgrade" id="btn-up-stone" onclick="gameBuyUpgrade('stone', 100)">Buy</button>
+                        </div>
+                        
+                        <div class="shop-item">
+                            <div>
+                                <div style="font-weight: 600;">Iron Pickaxe</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">Power: 4x (Cost: 400)</div>
+                            </div>
+                            <button class="btn-upgrade" id="btn-up-iron" onclick="gameBuyUpgrade('iron', 400)">Buy</button>
+                        </div>
+
+                        <div class="shop-item">
+                            <div>
+                                <div style="font-weight: 600;">Diamond Pickaxe</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">Power: 10x (Cost: 1,500)</div>
+                            </div>
+                            <button class="btn-upgrade" id="btn-up-diamond" onclick="gameBuyUpgrade('diamond', 1500)">Buy</button>
+                        </div>
+
+                        <div class="shop-item">
+                            <div>
+                                <div style="font-weight: 600;">Netherite Pickaxe</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">Power: 25x (Cost: 5,000)</div>
+                            </div>
+                            <button class="btn-upgrade" id="btn-up-netherite" onclick="gameBuyUpgrade('netherite', 5000)">Buy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fan Art Tab -->
+        <section id="tab-fanart" class="tab-content">
+            <div class="section-header">
+                <h2>Community Fan Art</h2>
+                <p>Check out outstanding artwork made by the community, or upload your own creation to showcase here!</p>
+            </div>
+            
+            <div class="fanart-upload-box" onclick="triggerFileInput()">
+                <div class="fanart-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3 class="minecraft-text" style="font-size: 0.8rem; margin-bottom: 0.5rem;">Click to Upload Fan Art</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Supports JPG, PNG, GIF files up to 2MB. Stored locally.</p>
+                <input type="file" id="fanartFileInput" class="file-input" accept="image/*" onchange="handleFanArtUpload(event)">
+            </div>
+
+            <div class="fanart-gallery" id="fanArtGalleryContainer">
+                <!-- Injected dynamically by app.js -->
+            </div>
+        </section>
+
+        <!-- Downloads Tab -->
+        <section id="tab-downloads" class="tab-content">
+            <div class="section-header">
+                <h2>Downloads Center</h2>
+                <p>Download our official modpacks, texture packs, and customized desktop client to get the best game performance.</p>
+            </div>
+            <div class="downloads-list">
+                <div class="download-card">
+                    <div class="download-icon text-glow-blue"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="download-details">
+                        <h3 class="download-title">Luna Client Launcher</h3>
+                        <p class="download-meta">v1.4.2 | Windows | 82 MB</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">FPS-boosting custom client packed with optimization mods, keystrokes, armor status, and cosmetics.</p>
+                        <a href="#" class="btn-download" onclick="triggerMockDownload('Luna_Client_Setup.exe')">Download Installer</a>
+                    </div>
+                </div>
+                <div class="download-card">
+                    <div class="download-icon text-glow-green"><i class="fa-solid fa-cubes"></i></div>
+                    <div class="download-details">
+                        <h3 class="download-title">Official Resource Pack</h3>
+                        <p class="download-meta">16x16 / 32x32 | Multi-Version | 24 MB</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Provides clear PvP textures, shorter swords, glowing ores, and custom skyboxes designed specifically for Bedwars.</p>
+                        <a href="#" class="btn-download" onclick="triggerMockDownload('Luna_PvP_Pack.zip')">Download ZIP</a>
+                    </div>
+                </div>
+                <div class="download-card">
+                    <div class="download-icon" style="color: var(--warning-color); text-shadow: 0 0 10px var(--warning-glow);"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div class="download-details">
+                        <h3 class="download-title">Survival Expansion Modpack</h3>
+                        <p class="download-meta">v2.1.0 | Forge 1.20.1 | 142 MB</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Complete modpack enhancing survival mechanics: Minimaps, inventory sorters, performance shaders, and voice chat.</p>
+                        <a href="#" class="btn-download" onclick="triggerMockDownload('Luna_Survival_Modpack.mrpack')">Download Modpack</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Socials Tab -->
+        <section id="tab-socials" class="tab-content">
+            <div class="section-header">
+                <h2>Join the Community</h2>
+                <p>Stay up to date with patch notes, event announcements, and interact with the staff and players.</p>
+            </div>
+            <div class="socials-container">
+                <div class="discord-widget-mock">
+                    <div style="font-size: 3rem; color: #5865F2; margin-bottom: 1.5rem;"><i class="fa-brands fa-discord"></i></div>
+                    <h3 class="discord-title minecraft-text">Official Discord Server</h3>
+                    <p class="discord-meta">Join active chat rooms, create support tickets, apply for staff, or submit player reports.</p>
+                    <div class="discord-presence">
+                        <div class="presence-stat">
+                            <div class="presence-dot online"></div>
+                            <span><b id="discordOnlineCount">4,812</b> Online</span>
+                        </div>
+                        <div class="presence-stat">
+                            <div class="presence-dot idle"></div>
+                            <span><b id="discordTotalCount">24,980</b> Members</span>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/lunaesports" target="_blank" class="btn-discord">Connect Discord</a>
+                </div>
+                <div class="socials-grid">
+                    <a href="https://youtube.com/lunaesports" target="_blank" class="social-item youtube">
+                        <div class="social-icon"><i class="fa-brands fa-youtube"></i></div>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600;">YouTube</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Guides, trailers, and edits</p>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/lunaesports" target="_blank" class="social-item twitter">
+                        <div class="social-icon"><i class="fa-brands fa-twitter"></i></div>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600;">Twitter / X</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Updates, polls, and giveaways</p>
+                        </div>
+                    </a>
+                    <a href="https://twitch.tv/lunaesports" target="_blank" class="social-item twitch">
+                        <div class="social-icon"><i class="fa-brands fa-twitch"></i></div>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 600;">Twitch</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Live tournament streams</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Tab -->
+        <section id="tab-profile" class="tab-content">
+
+            <!-- Guest / Not Logged In State -->
+            <div class="profile-guest-state" id="profileGuestState">
+                <div class="profile-guest-inner">
+                    <div class="profile-guest-icon"><i class="fa-solid fa-user-lock"></i></div>
+                    <h2 class="minecraft-text" style="font-size: 1.1rem; margin-bottom: 1rem;">Login Required</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 420px; text-align: center; line-height: 1.7;">
+                        Create an account or log in to view your full player profile, track stats, manage settings, and show off your rank.
+                    </p>
+                    <div style="display: flex; gap: 1.2rem;">
+                        <button class="btn-primary" onclick="toggleAuthModalState('login'); openModal('modalLogin')">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </button>
+                        <button class="btn-secondary" onclick="toggleAuthModalState('signup'); openModal('modalLogin')">
+                            <i class="fa-solid fa-user-plus"></i> Register
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logged In State -->
+            <div id="profileLoggedInState" style="display: none;">
+
+                <!-- Top Hero Band -->
+                <div class="profile-hero-band">
+                    <div class="profile-skin-column">
+                        <div class="profile-skin-frame">
+                            <img id="profileFullBodySkin" src="" alt="Player Skin" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'120\' viewBox=\'0 0 80 120\'%3E%3Crect width=\'80\' height=\'120\' fill=\'%2325252b\'/%3E%3Crect x=\'20\' y=\'10\' width=\'40\' height=\'40\' rx=\'4\' fill=\'%23e0ac69\'/%3E%3Crect x=\'10\' y=\'55\' width=\'60\' height=\'50\' rx=\'4\' fill=\'%232c3e50\'/%3E%3Crect x=\'0\' y=\'55\' width=\'15\' height=\'45\' rx=\'4\' fill=\'%232980b9\'/%3E%3Crect x=\'65\' y=\'55\' width=\'15\' height=\'45\' rx=\'4\' fill=\'%232980b9\'/%3E%3Crect x=\'18\' y=\'105\' width=\'18\' height=\'30\' rx=\'4\' fill=\'%232c3e50\'/%3E%3Crect x=\'44\' y=\'105\' width=\'18\' height=\'30\' rx=\'4\' fill=\'%232c3e50\'/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="profile-online-badge"><span class="presence-dot online" style="display:inline-block;"></span> Online</div>
+                    </div>
+                    <div class="profile-hero-info">
+                        <div class="profile-rank-badge-large" id="profileBadgeLarge">Player</div>
+                        <h1 class="profile-display-name minecraft-text" id="profileDisplayName">Username</h1>
+                        <div class="profile-ign-row">
+                            <i class="fa-solid fa-gamepad" style="color: var(--text-secondary); font-size: 0.85rem;"></i>
+                            <span id="profileDisplayIGN" style="color: var(--text-secondary); font-size: 0.95rem;">IGN: Steve</span>
+                        </div>
+                        <div class="profile-hero-meta-row">
+                            <div class="profile-meta-chip"><i class="fa-regular fa-calendar"></i> Joined: <b id="profileJoinDate">2026-06-26</b></div>
+                            <div class="profile-meta-chip"><i class="fa-solid fa-globe"></i> lunaesports.qzz.io</div>
+                        </div>
+                        <div class="profile-hero-actions">
+                            <button class="btn-primary" onclick="switchTab('store')"><i class="fa-solid fa-crown"></i> Upgrade Rank</button>
+                            <button class="btn-secondary" onclick="scrollToProfileSettings()"><i class="fa-solid fa-gear"></i> Settings</button>
+                            <button class="btn-secondary" onclick="handleLogout()" style="color: var(--danger-color); border-color: rgba(231,76,60,0.25);">
+                                <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="profile-stats-row">
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-icon text-glow-blue"><i class="fa-solid fa-coins"></i></div>
+                        <div class="profile-stat-value" id="profileStatCoins">0</div>
+                        <div class="profile-stat-label">Miner Coins</div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-icon text-glow-green"><i class="fa-solid fa-gem"></i></div>
+                        <div class="profile-stat-value" id="profileStatDiamonds">0</div>
+                        <div class="profile-stat-label">Diamonds Mined</div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-icon" style="color: var(--warning-color);"><i class="fa-solid fa-fire"></i></div>
+                        <div class="profile-stat-value" id="profileStatPickaxe">Wooden</div>
+                        <div class="profile-stat-label">Best Pickaxe</div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-icon" style="color: var(--danger-color);"><i class="fa-solid fa-image"></i></div>
+                        <div class="profile-stat-value" id="profileStatFanArt">0</div>
+                        <div class="profile-stat-label">Fan Art Uploaded</div>
+                    </div>
+                </div>
+
+                <!-- Two column detail area -->
+                <div class="profile-detail-grid">
+
+                    <!-- Rank & Perks Card -->
+                    <div class="profile-detail-card">
+                        <div class="profile-detail-card-title"><i class="fa-solid fa-crown"></i> Current Rank & Perks</div>
+                        <div id="profileRankDetailContent">
+                            <!-- Injected by JS -->
+                        </div>
+                        <button class="btn-primary" onclick="switchTab('store')" style="width: 100%; margin-top: 1.5rem;">
+                            <i class="fa-solid fa-arrow-up"></i> Upgrade Now
+                        </button>
+                    </div>
+
+                    <!-- Inventory Card -->
+                    <div class="profile-detail-card">
+                        <div class="profile-detail-card-title"><i class="fa-solid fa-box-open"></i> Luna Miner Inventory</div>
+                        <div class="profile-inventory-grid" id="profileInventoryGrid">
+                            <!-- Injected by JS -->
+                        </div>
+                        <button class="btn-secondary" onclick="switchTab('minigame')" style="width: 100%; margin-top: 1.5rem;">
+                            <i class="fa-solid fa-pickaxe"></i> Play Luna Miner
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Settings Section -->
+                <div class="profile-detail-card" id="profileSettingsSection" style="margin-top: 2rem;">
+                    <div class="profile-detail-card-title"><i class="fa-solid fa-gear"></i> Account Settings</div>
+                    <div class="profile-settings-grid">
+                        <!-- Change Username -->
+                        <div class="profile-settings-col">
+                            <h4 style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--text-secondary);">CHANGE USERNAME</h4>
+                            <div class="form-group">
+                                <label for="settingsNewUsername">New Username</label>
+                                <input type="text" id="settingsNewUsername" placeholder="Minimum 3 characters">
+                                <div class="form-error" id="settingsUsernameError"></div>
+                            </div>
+                            <button class="btn-submit" onclick="handleChangeUsername()" style="margin-top: 0;">Save Username</button>
+                        </div>
+                        <!-- Change Password -->
+                        <div class="profile-settings-col">
+                            <h4 style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--text-secondary);">CHANGE PASSWORD</h4>
+                            <div class="form-group">
+                                <label for="settingsCurrentPass">Current Password</label>
+                                <input type="password" id="settingsCurrentPass">
+                                <div class="form-error" id="settingsCurrentPassError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsNewPass">New Password</label>
+                                <input type="password" id="settingsNewPass" placeholder="Minimum 6 characters">
+                                <div class="form-error" id="settingsNewPassError"></div>
+                            </div>
+                            <button class="btn-submit" onclick="handleChangePassword()" style="margin-top: 0;">Save Password</button>
+                        </div>
+                    </div>
+                    <!-- Danger Zone -->
+                    <div class="profile-danger-zone">
+                        <div class="profile-danger-zone-title"><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">Permanently delete your account and all associated game data. This cannot be undone.</p>
+                        <button class="btn-secondary" onclick="handleDeleteAccount()" style="color: var(--danger-color); border-color: rgba(231,76,60,0.3); padding: 0.6rem 1.4rem;">
+                            <i class="fa-solid fa-trash"></i> Delete Account
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text minecraft-text">Luna <span class="text-glow-blue">Esports</span></div>
+                </div>
+                <p style="line-height: 1.6;">Providing high-performance, community-driven Minecraft game modes since 2026. Built by gamers, for gamers.</p>
+            </div>
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#" onclick="switchTab('home')">Home</a></li>
+                    <li><a href="#" onclick="switchTab('store')">Ranks Store</a></li>
+                    <li><a href="#" onclick="switchTab('minigame')">Minigame</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://discord.gg/lunaesports" target="_blank">Discord Helpdesk</a></li>
+                    <li><a href="#" onclick="switchTab('downloads')">Downloads</a></li>
+                    <li><a href="#">Rules & Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Luna Esports Network. All rights reserved.</span>
+            <span>We are not affiliated with Mojang AB or Microsoft.</span>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal" id="modalLogin">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('modalLogin')">&times;</button>
+            
+            <!-- Login State -->
+            <div id="loginStateView">
+                <h2 class="modal-title minecraft-text">Login</h2>
+                <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                    <div class="form-group">
+                        <label for="loginUser">Username</label>
+                        <input type="text" id="loginUser" autocomplete="username">
+                        <div class="form-error" id="loginUserError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPass">Password</label>
+                        <input type="password" id="loginPass" autocomplete="current-password">
+                        <div class="form-error" id="loginPassError"></div>
+                    </div>
+                    <button type="submit" class="btn-submit">Sign In</button>
+                </form>
+                <div class="modal-footer">
+                    New player? <a href="#" onclick="toggleAuthModalState('signup')">Create Account</a>
+                </div>
+            </div>
+
+            <!-- Signup State -->
+            <div id="signupStateView" style="display: none;">
+                <h2 class="modal-title minecraft-text">Register</h2>
+                <form id="signupForm" onsubmit="handleSignupSubmit(event)">
+                    <div class="form-group">
+                        <label for="signupUser">Username</label>
+                        <input type="text" id="signupUser" autocomplete="username">
+                        <div class="form-error" id="signupUserError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupIGN">Minecraft IGN (In-Game Name)</label>
+                        <input type="text" id="signupIGN" placeholder="e.g. Steve">
+                        <div class="form-error" id="signupIGNError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPass">Password</label>
+                        <input type="password" id="signupPass" autocomplete="new-password">
+                        <div class="form-error" id="signupPassError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPass">Confirm Password</label>
+                        <input type="password" id="signupConfirmPass" autocomplete="new-password">
+                        <div class="form-error" id="signupConfirmPassError"></div>
+                    </div>
+                    <button type="submit" class="btn-submit">Create Account</button>
+                </form>
+                <div class="modal-footer">
+                    Already registered? <a href="#" onclick="toggleAuthModalState('login')">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Checkout Modal -->
+    <div class="modal" id="modalCheckout">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('modalCheckout')">&times;</button>
+            <h2 class="modal-title minecraft-text" style="font-size: 0.95rem;">Rank Checkout</h2>
+            
+            <div id="checkoutFormContent">
+                <div style="background: rgba(255,255,255,0.03); border: 1px dashed var(--border-color); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center;">
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.2rem;">Purchasing Package:</div>
+                    <div id="checkoutRankName" class="minecraft-text text-glow-blue" style="font-size: 1rem; margin-bottom: 0.4rem;">VIP Rank</div>
+                    <div id="checkoutRankPrice" style="font-weight: 800; font-size: 1.25rem;">$4.99</div>
+                </div>
+
+                <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                        <div class="form-error" id="cardNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="4111 2222 3333 4444" maxlength="19">
+                        <div class="form-error" id="cardNumberError"></div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cardExpiry">Expiration Date</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                            <div class="form-error" id="cardExpiryError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvv">CVV</label>
+                            <input type="password" id="cardCvv" placeholder="123" maxlength="4">
+                            <div class="form-error" id="cardCvvError"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Secure Payment</button>
+                </form>
+            </div>
+
+            <!-- Loader Panel (Hidden by default) -->
+            <div class="spinner-container" id="checkoutLoader">
+                <div class="spinner"></div>
+                <div class="minecraft-text" style="font-size: 0.75rem; color: var(--primary-color);">Processing Transaction...</div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">Encrypting payment credentials via SSL pipeline.</p>
+            </div>
+            
+            <!-- Success Panel (Hidden by default) -->
+            <div id="checkoutSuccessPanel" style="display: none; text-align: center; padding: 1rem 0;">
+                <div style="font-size: 3rem; color: var(--success-color); margin-bottom: 1.5rem;"><i class="fa-solid fa-circle-check"></i></div>
+                <h3 class="minecraft-text text-glow-green" style="font-size: 0.95rem; margin-bottom: 0.5rem;">Purchase Successful!</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Thank you for supporting Luna Esports network. Your rank has been bound to your in-game username.</p>
+                <button class="btn-submit" onclick="closeModal('modalCheckout')">Return to Store</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Dropdown Menu Modal -->
+    <div class="modal" id="modalUserProfile">
+        <div class="modal-content" style="max-width: 380px;">
+            <button class="btn-close" onclick="closeModal('modalUserProfile')">&times;</button>
+            <h2 class="modal-title minecraft-text">Profile Card</h2>
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 1.5rem; margin-bottom: 1rem;">
+                <img id="profileDetailedAvatar" src="" alt="Avatar" style="width: 80px; height: 80px; border-radius: 8px; image-rendering: pixelated; border: 2px solid var(--border-color); background-color: #25252b;">
+                <div style="text-align: center;">
+                    <div id="profileDetailedUsername" class="minecraft-text" style="font-size: 1.1rem; margin-bottom: 0.3rem;">Player</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">IGN: <span id="profileDetailedIGN" style="color: #fff; font-weight: bold;">PlayerIGN</span></div>
+                    <span id="profileDetailedRank" class="profile-rank" style="padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 800; background: rgba(255, 255, 255, 0.1);">Player</span>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div style="font-size: 0.85rem; display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary);">Account Type:</span>
+                    <span style="font-weight: 600;">Standard Web</span>
+                </div>
+                <div style="font-size: 0.85rem; display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span style="color: var(--text-secondary);">Registered On:</span>
+                    <span style="font-weight: 600; font-family: monospace;">2026-06-26</span>
+                </div>
+                <button class="btn-secondary" onclick="handleLogout()" style="width: 100%; padding: 0.6rem; color: var(--danger-color); border-color: rgba(231, 76, 60, 0.2); font-weight: bold;">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Widget -->
+    <div class="toast" id="toastNotification">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span id="toastMessage">Toast Notification Message</span>
+    </div>
+
+    <!-- Three.js (3D Graphics Canvas) CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Local JS Pipelines -->
+    <script src="three-scene.js"></script>
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
